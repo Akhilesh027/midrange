@@ -237,24 +237,8 @@ export const Footer = () => {
               <div className="flex gap-2 items-start">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
                 <div>
-                  <span className="font-semibold text-[#ffe8b3]">Corporate HQ & Interior Studio:</span>
-                  <p>WorkFlo Bizness Square, 4th Floor, Jubilee Enclave, Madhapur, Hyderabad – 500081</p>
-                </div>
-              </div>
-
-              <div className="flex gap-2 items-start">
-                <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
-                <div>
-                  <span className="font-semibold text-[#ffe8b3]">Central Experience Center & Warehouse:</span>
-                  <p>Main Road, Near Metro Pillar 812, Uppal, Hyderabad – 500039</p>
-                </div>
-              </div>
-
-              <div className="flex gap-2 items-start">
-                <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
-                <div>
-                  <span className="font-semibold text-[#ffe8b3]">Banjara Hills Design Lounge:</span>
-                  <p>Road No. 12, Banjara Hills, Hyderabad – 500034</p>
+                  <span className="font-semibold text-[#ffe8b3]">Experience Center & Office:</span>
+                  <p>Road No 1, Bagayath layout, 3rd floor, Plot 288, Uppal, Hyderabad, Telangana 500039</p>
                 </div>
               </div>
             </div>

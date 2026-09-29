@@ -102,48 +102,15 @@ export default function Contact() {
 
   const locations = [
     {
-      name: "Corporate Headquarters & Interior Architecture Studio",
-      badge: "Interiors HQ & Design Lounge",
-      subtitle: "Full Turnkey Interior Consultations, Material Atelier & 3D Walkthroughs",
-      address:
-        "WorkFlo Bizness Square, 4th Floor, Jubilee Enclave, HITEC City, Madhapur, Hyderabad, Telangana – 500081",
-      phone: "+91 81436 78491 / +91 70758 48516",
-      email: "info@jsgallor.com",
-      timings: "Monday – Saturday: 9:00 AM – 8:00 PM",
-      mapUrl: "https://maps.google.com/?q=WorkFlo+Bizness+Square+Madhapur+Hyderabad",
-    },
-    {
-      name: "Central Experience Center & Central Warehouse",
+      name: "Experience Center & Office",
       badge: "Walk-In Experience Center (Furniture & Interiors)",
-      subtitle: "Live Modular Mockups, Mid-Range Dining & Living Sets, Carpentry Lab",
+      subtitle: "Live Modular Mockups, Mid-Range Dining & Living Sets, Customer Studio",
       address:
-        "JS GALLOR Experience Center & Central Warehouse, Main Road, Near Metro Station Pillar 812, Uppal, Hyderabad, Telangana – 500039",
+        "Road No 1, Bagayath layout, 3rd floor, Plot 288, Uppal, Hyderabad, Telangana 500039",
       phone: "+91 81436 78491 / +91 70758 48516",
       email: "support@jsgallor.com",
       timings: "Monday – Sunday: 10:00 AM – 8:30 PM",
-      mapUrl: "https://maps.google.com/?q=Uppal+Hyderabad+Telangana",
-    },
-    {
-      name: "Premium Showroom & Consultation Lounge",
-      badge: "Signature Furniture & Design Lounge",
-      subtitle: "Solid Teak & Oak Collections, Fabric Bar, Custom Layout Desk",
-      address:
-        "Road No. 12, Banjara Hills, Hyderabad, Telangana – 500034",
-      phone: "+91 81436 78491 / +91 70758 48516",
-      email: "sales@jsgallor.com",
-      timings: "Monday – Sunday: 10:30 AM – 8:30 PM",
-      mapUrl: "https://maps.google.com/?q=Road+No+12+Banjara+Hills+Hyderabad",
-    },
-    {
-      name: "Bangalore Experience Pavilion & Studio",
-      badge: "Furniture & Interior Experience Pavilion",
-      subtitle: "Wardrobe Systems, Living Collections & Architect Advisory",
-      address:
-        "840, 100ft Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka – 560038",
-      phone: "+91 81436 78491",
-      email: "bangalore@jsgallor.com",
-      timings: "Tuesday – Sunday: 10:00 AM – 8:00 PM",
-      mapUrl: "https://maps.google.com/?q=Indiranagar+Bengaluru+Karnataka",
+      mapUrl: "https://maps.google.com/?q=Road+No+1+Bagayath+layout+Plot+288+Uppal+Hyderabad+Telangana+500039",
     },
   ];
 
