@@ -9,6 +9,7 @@ import IdeasSection from "./ideasection";
 import { useMidrangeAuth } from "@/context/MidrangeAuthContext";
 import { PhoneNumberModal } from "@/components/layout/PhoneNumberModal";
 import { HomeBannerSection } from "@/components/banners/HomeBannerSection";
+import { FurnitureTestimonials } from "@/components/testimonials/FurnitureTestimonials";
 
 // ✅ APIs
 const API_PRODUCTS = "https://api.jsgallor.com/api/midrange/products";
@@ -449,6 +450,8 @@ export default function Index() {
           </div>
         </section>
 
+        {/* Customer Testimonials */}
+        <FurnitureTestimonials />
 
       </div>
 

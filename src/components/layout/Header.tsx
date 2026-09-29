@@ -668,6 +668,22 @@ export const Header = () => {
                   </div>
                 </div>
 
+                {/* Help & Contact */}
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#cdbf9e] mb-4 text-center">
+                    Help & Support
+                  </h3>
+                  <div className="space-y-2 text-center">
+                    <Link
+                      to="/contact"
+                      className="block text-[#ffe8b3] hover:underline text-lg font-medium"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Contact Us & Showrooms
+                    </Link>
+                  </div>
+                </div>
+
                 {/* Account */}
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#cdbf9e] mb-4 text-center">
@@ -817,6 +833,21 @@ export const Header = () => {
                 );
               })
             )}
+
+            <li className="ml-auto">
+              <Link
+                to="/contact"
+                className={`block px-4 py-3 text-sm font-medium transition-colors relative ${locationObj.pathname === "/contact" || locationObj.pathname === "/contact-us"
+                  ? "text-[#ffe8b3]"
+                  : "text-[#f7ecd7] hover:text-[#ffe8b3]"
+                  }`}
+              >
+                Contact Us
+                {(locationObj.pathname === "/contact" || locationObj.pathname === "/contact-us") && (
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-[#f3deb0] rounded-full" />
+                )}
+              </Link>
+            </li>
           </ul>
         </div>
       </nav>

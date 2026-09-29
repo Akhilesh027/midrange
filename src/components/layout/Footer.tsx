@@ -185,67 +185,77 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-[#f7ecd7] font-semibold mb-4">Contact</h4>
+            <h4 className="text-[#f7ecd7] font-semibold mb-4">Experience Centers & Studios</h4>
 
-            <div className="flex gap-3 mb-6">
+            <div className="flex gap-3 mb-4">
               <a
                 href="https://www.facebook.com/profile.php?id=61586448690693"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
                 aria-label="Facebook"
               >
-                <Facebook className="w-5 h-5" />
+                <Facebook className="w-4 h-4" />
               </a>
 
               <a
                 href="https://www.instagram.com/jsgallor/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
                 aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="w-4 h-4" />
               </a>
 
               <a
                 href="https://www.youtube.com/@JSGALLOR"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
                 aria-label="YouTube"
               >
-                <Youtube className="w-5 h-5" />
+                <Youtube className="w-4 h-4" />
               </a>
 
               <a
                 href="https://www.linkedin.com/company/jsgallor"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[#cdbf9e] hover:bg-[#f3deb0] hover:text-[#3f4f22] transition-all"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
             </div>
 
-            <p className="text-[#cdbf9e] text-sm leading-relaxed mb-4">
-              info@jsgallor.com <br />
-              +91 81436 78491
+            <p className="text-[#cdbf9e] text-xs leading-relaxed mb-3">
+              info@jsgallor.com | +91 81436 78491 / +91 70758 48516
             </p>
 
-            <div className="space-y-3 text-sm text-[#cdbf9e]">
+            <div className="space-y-3 text-xs text-[#cdbf9e]">
               <div className="flex gap-2 items-start">
-                <MapPin className="w-4 h-4 mt-1 text-[#ffe8b3]" />
-                <span>
-                  WorkFlo Bizness Square, 4th Floor, Jubilee Enclave,
-                  Madhapur, Telangana – 500081
-                </span>
+                <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
+                <div>
+                  <span className="font-semibold text-[#ffe8b3]">Corporate HQ & Interior Studio:</span>
+                  <p>WorkFlo Bizness Square, 4th Floor, Jubilee Enclave, Madhapur, Hyderabad – 500081</p>
+                </div>
               </div>
 
               <div className="flex gap-2 items-start">
-                <MapPin className="w-4 h-4 mt-1 text-[#ffe8b3]" />
-                <span>Uppal, Hyderabad, Telangana – 500039</span>
+                <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
+                <div>
+                  <span className="font-semibold text-[#ffe8b3]">Central Experience Center & Warehouse:</span>
+                  <p>Main Road, Near Metro Pillar 812, Uppal, Hyderabad – 500039</p>
+                </div>
+              </div>
+
+              <div className="flex gap-2 items-start">
+                <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
+                <div>
+                  <span className="font-semibold text-[#ffe8b3]">Banjara Hills Design Lounge:</span>
+                  <p>Road No. 12, Banjara Hills, Hyderabad – 500034</p>
+                </div>
               </div>
             </div>
           </div>

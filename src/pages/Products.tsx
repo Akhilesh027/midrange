@@ -25,7 +25,7 @@ type ProductDB = {
   image: string;
   galleryImages?: string[];
   material?: string;
-  color?: string;
+  color?: any;
   status?: string;
   tier?: string;
   availability?: string;
@@ -48,23 +48,82 @@ type MappedProduct = {
   reviews?: number;
   tags?: string[];
   colors?: string[];
+  colorList: string[];
 };
 
-type ApiCategory = {
-  _id?: string;
-  id?: string;
-  name: string;
-  slug: string;
-  segment?: "all" | "affordable" | "midrange" | "luxury";
-  parentId?: string | null;
-  parent?: string | null;
-  parentCategory?: string | null;
-  status?: "active" | "hidden" | "disabled";
-  showOnWebsite?: boolean;
-  showInNavbar?: boolean;
-  order?: number;
-  productCount?: number;
+const COLOR_NAMES: Record<string, string> = {
+  "#FFFFFF": "White",
+  "#F5F5F5": "Off-White",
+  "#F5F5DC": "Beige",
+  "#F5E6D3": "Cream",
+  "#EED9C4": "Almond",
+  "#E0D0B8": "Sand",
+  "#8B7355": "Warm Brown",
+  "#5B3A29": "Brown",
+  "#4A3525": "Dark Brown",
+  "#6F4E37": "Coffee",
+  "#1C1C1C": "Black",
+  "#000000": "Black",
+  "#4A4A4A": "Charcoal Grey",
+  "#808080": "Grey",
+  "#D3D3D3": "Light Grey",
+  "#A9A9A9": "Medium Grey",
+  "#636B2F": "Olive Green",
+  "#4A6741": "Forest Green",
+  "#5B7C99": "Slate Blue",
+  "#2C3E50": "Navy Blue",
+  "#C0C0C0": "Silver",
+  "#D4AF37": "Gold",
+  "#B87333": "Copper",
+  "#8B4513": "Saddle Brown",
+  "#A0522D": "Sienna",
+  "#CD853F": "Peru",
+  "#D2B48C": "Tan",
+  "#DEB887": "Burlywood",
 };
+
+function extractColorList(raw: any): string[] {
+  if (!raw) return [];
+  const rawList = Array.isArray(raw) ? raw : [raw];
+  const results: string[] = [];
+
+  for (const item of rawList) {
+    if (typeof item !== "string") continue;
+    const str = item.trim();
+    if (!str) continue;
+
+    // Check if string contains multiple hex colors like #F5E6D3#4A4A4A...
+    const hexMatches = str.match(/#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}/g);
+    if (hexMatches && hexMatches.length > 0) {
+      for (const hex of hexMatches) {
+        results.push(hex.toUpperCase());
+      }
+      const textPart = str.replace(/#[0-9a-fA-F]{3,6}|→|->|[,|\/]/g, " ").trim();
+      if (textPart && textPart.length > 1 && !/^#/.test(textPart)) {
+        textPart.split(/\s+/).forEach((w) => {
+          if (w && w.length > 1 && isNaN(Number(w))) results.push(w.trim());
+        });
+      }
+    } else {
+      const parts = str.split(/[,;\/|]+/g).map((s) => s.trim()).filter(Boolean);
+      results.push(...parts);
+    }
+  }
+
+  return Array.from(new Set(results.filter(Boolean)));
+}
+
+function formatColorLabel(color: string): string {
+  const trimmed = color.trim();
+  const upper = trimmed.toUpperCase();
+  if (COLOR_NAMES[upper]) {
+    return `${COLOR_NAMES[upper]} (${upper})`;
+  }
+  if (/^#[0-9A-F]{3,6}$/i.test(trimmed)) {
+    return trimmed.toUpperCase();
+  }
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
 
 function computeDiscount(price: number, discountPercent: number) {
   const finalPrice = discountPercent > 0 ? Math.round(price * (1 - discountPercent / 100)) : price;
@@ -75,6 +134,7 @@ function computeDiscount(price: number, discountPercent: number) {
 function mapDbToProduct(p: ProductDB): MappedProduct {
   const discountPercent = Number(p.discount || 0);
   const { finalPrice, originalPrice } = computeDiscount(Number(p.price || 0), discountPercent);
+  const colorList = extractColorList(p.color);
 
   return {
     _id: p._id,
@@ -84,12 +144,13 @@ function mapDbToProduct(p: ProductDB): MappedProduct {
     discountPercent,
     image: p.image,
     inStock: (p.quantity ?? 0) > 0 && p.availability?.toLowerCase() !== "out of stock",
-    color: p.color,
+    color: colorList[0] || (typeof p.color === "string" ? p.color : ""),
     material: p.material,
     rating: 0,
     reviews: 0,
     tags: [],
-    colors: p.color ? [p.color] : [],
+    colors: colorList,
+    colorList,
   };
 }
 
@@ -255,7 +316,16 @@ export default function Products() {
     return products.filter((p) => {
       const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesMaterial = !selectedMaterial || p.material === selectedMaterial;
-      const matchesColor = !selectedColor || p.color === selectedColor;
+      const matchesColor =
+        !selectedColor ||
+        p.colorList.some((c) => {
+          const normC = c.trim().toLowerCase();
+          const normSelected = selectedColor.trim().toLowerCase();
+          if (normC === normSelected) return true;
+          if (COLOR_NAMES[c.toUpperCase()]?.toLowerCase() === normSelected) return true;
+          if (COLOR_NAMES[selectedColor.toUpperCase()]?.toLowerCase() === normC) return true;
+          return false;
+        });
       return matchesSearch && matchesMaterial && matchesColor;
     });
   }, [products, searchTerm, selectedMaterial, selectedColor]);
@@ -266,8 +336,11 @@ export default function Products() {
   }, [products]);
 
   const colors = useMemo(() => {
-    const set = new Set(products.map((p) => p.color).filter(Boolean) as string[]);
-    return Array.from(set).sort();
+    const set = new Set<string>();
+    products.forEach((p) => {
+      p.colorList.forEach((c) => set.add(c));
+    });
+    return Array.from(set).sort((a, b) => formatColorLabel(a).localeCompare(formatColorLabel(b)));
   }, [products]);
 
   const activeFilters = [selectedCategory, selectedSubcategory, selectedMaterial, selectedColor, searchTerm].filter(Boolean).length;
@@ -488,7 +561,11 @@ export default function Products() {
                     className="w-full px-3 py-2 rounded-lg bg-[#3f4f22] border border-[#5e7740] text-[#f7faef] focus:border-[#eef4df] focus:outline-none"
                   >
                     <option value="">All Colors</option>
-                    {colors.map((c) => <option key={c} value={c}>{c}</option>)}
+                    {colors.map((c) => (
+                      <option key={c} value={c}>
+                        {formatColorLabel(c)}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <Button
@@ -548,7 +625,11 @@ export default function Products() {
                       <label className="block text-sm font-medium text-[#f4f7ec] mb-2">Color</label>
                       <select value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#3f4f22] border border-[#5e7740] text-[#f7faef] focus:border-[#eef4df] focus:outline-none">
                         <option value="">All Colors</option>
-                        {colors.map((c) => <option key={c} value={c}>{c}</option>)}
+                        {colors.map((c) => (
+                          <option key={c} value={c}>
+                            {formatColorLabel(c)}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div className="flex gap-3">
