@@ -414,7 +414,7 @@ export default function Index() {
               </div>
             ) : cats.length ? (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                {cats.slice(0, 10).map((cat, idx) => {
+                {cats.slice(0, 5).map((cat, idx) => {
                   const img =
                     cat.imageUrl ||
                     FALLBACK_CAT_IMAGES[cat.slug] ||

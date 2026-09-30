@@ -145,20 +145,17 @@ export const Footer = () => {
 
           <div>
             <h4 className="text-[#f7ecd7] font-semibold mb-4">Quick Links</h4>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+            <ul className="space-y-2.5">
               {[
                 { name: "About Us", path: "/about" },
-                { name: "Contact", path: "/contact" },
+                { name: "Contact Us", path: "/contact" },
                 { name: "FAQs", path: "/faqs" },
-                { name: "Shipping Info", path: "/shipping" },
                 { name: "Privacy Policy", path: "/privacy-policy" },
-                { name: "Delivery Policy", path: "/delivery-policy" },
-                { name: "Warranty & Refund", path: "/warranty-refund" },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-[#cdbf9e] hover:text-[#ffe8b3] text-sm transition-colors"
+                    className="text-[#cdbf9e] hover:text-[#ffe8b3] text-sm transition-colors block"
                   >
                     {link.name}
                   </Link>
