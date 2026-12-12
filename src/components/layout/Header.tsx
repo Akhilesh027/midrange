@@ -466,12 +466,12 @@ export const Header = () => {
                           </a>
 
                           <a
-                            href="https://celestialiving.jsgallor.com"
+                            href="https://signaturespaces.jsgallor.com"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full text-center px-4 py-2 text-sm rounded-lg border border-white/20 text-[#f7ecd7] hover:bg-white/10 transition-colors"
                           >
-                            Celestia Living
+                            Signature Spaces
                           </a>
                         </div>
                         <Link

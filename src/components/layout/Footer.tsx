@@ -235,7 +235,7 @@ export const Footer = () => {
                 <MapPin className="w-3.5 h-3.5 mt-0.5 text-[#ffe8b3] shrink-0" />
                 <div>
                   <span className="font-semibold text-[#ffe8b3]">Experience Center & Office:</span>
-                  <p>Road No 1, Bagayath layout, 3rd floor, Plot 288, Uppal, Hyderabad, Telangana 500039</p>
+                  <p>3rd Floor, Plot No. 288, Road No. 1, Bhagayath Layout, Uppal, Hyderabad, Telangana 500039</p>
                 </div>
               </div>
             </div>

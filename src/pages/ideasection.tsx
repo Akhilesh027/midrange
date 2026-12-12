@@ -154,6 +154,8 @@ const ideasData = [
   },
 ];
 const IdeasSection = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-16 lg:py-24 bg-gradient-to-r from-[#2c3e1c] via-[#4b5e29] to-[#2c3e1c] relative">
       <div className="absolute inset-0 bg-white/5 backdrop-blur-[2px]" />
@@ -217,7 +219,16 @@ const IdeasSection = () => {
           ))}
         </div>
 
-        
+        <div className="mt-10 flex justify-center">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => navigate("/products")}
+            className="border-white/80 text-white bg-transparent hover:bg-white hover:text-[#3f4f22] px-8 py-5 rounded-xl font-medium transition-all"
+          >
+            More Ideas
+          </Button>
+        </div>
       </div>
     </section>
   );

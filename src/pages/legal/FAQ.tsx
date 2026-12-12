@@ -80,7 +80,7 @@ const FAQ_DATA: FAQItem[] = [
   {
     category: "experience",
     q: "Can I visit your Experience Center to check samples and finish palettes?",
-    a: "Certainly! You are warmly welcome to visit our Experience Center & Office at Road No 1, Bagayath Layout, 3rd Floor, Plot 288, Uppal, Hyderabad, Telangana 500039. We are open Monday to Sunday from 10:00 AM to 8:30 PM.",
+    a: "Certainly! You are warmly welcome to visit our Experience Center & Office at 3rd Floor, Plot No. 288, Road No. 1, Bhagayath Layout, Uppal, Hyderabad, Telangana 500039. We are open Monday to Sunday from 10:00 AM to 8:30 PM.",
   },
 ];
 

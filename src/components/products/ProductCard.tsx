@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ interface UnifiedProduct {
 
 export const ProductCard = ({ product }: { product: UnifiedProduct }) => {
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   const productId = product.id || product._id || "";
 
@@ -88,6 +89,8 @@ export const ProductCard = ({ product }: { product: UnifiedProduct }) => {
       title: "Added to cart",
       description: `${product.name} added successfully`,
     });
+
+    navigate("/cart");
   };
 
   return (
